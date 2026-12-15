@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-094107-3F15-ErdosPlanarLineSizeSequenceCountUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6b0ae6aa145d2195fe1ab0fd2075bd2e6a84f1c1321a0ac5f0dd449ce6428b9c",
+      "source": {
+        "revision": "19d14e28dd5f5422e7926298140d75459cdc8279",
+        "path": "README.md",
+        "sha256": "89a37c2f21cb3d9a234f9271c3e7defdd07364ad6f06fb8b3e3d747c461dbae1",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, printed page 35, archive PDF page 12.",
+        "prior_credit": "Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute real constant $C>0$ such that for all sufficiently large integers $n$, the number of realizable line-size sequences satisfies $f(n)<\\exp(C\\sqrt n)$?",
+          "title": "Erdős’s upper bound question for the number of planar line-size sequences",
+          "value": "This bound determines the order of the exponent in the planar count when combined with the elementary lower bound."
+        },
+        "zh": {
+          "statement": "是否存在绝对实常数 $C>0$，使得对所有充分大的整数 $n$，可实现的直线点数序列数量满足 $f(n)<\\exp(C\\sqrt n)$？",
+          "title": "埃尔德什关于平面直线点数序列数量的上界问题",
+          "value": "该上界与初等下界结合可确定平面点数谱计数的指数增长阶。"
+        }
+      }
+    }
+  }
 }

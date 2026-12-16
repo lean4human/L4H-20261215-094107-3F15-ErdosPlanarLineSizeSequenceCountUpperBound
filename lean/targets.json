@@ -15,13 +15,13 @@
       "state": "preparing",
       "target_digest": "6b0ae6aa145d2195fe1ab0fd2075bd2e6a84f1c1321a0ac5f0dd449ce6428b9c",
       "source": {
-        "revision": "b060f070a4bd69ba51b79a314e492ecdcbcf0d65",
+        "revision": "2b17a4ca1d81c060faa21401bf6164f730c3d59c",
         "path": "README.md",
-        "sha256": "77a2cc4b2a0c72dd8964efa266676bae1b1fd8a58c9516ac7d82c6b2bb800c4c",
+        "sha256": "08d2bea9f34fea739b73a1a94631665bec3a5e47ad3fe29751c7ccb4888ff7ce",
         "authors": [
           "Paul Erdős"
         ],
-        "locator": "Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, printed page 35, archive PDF page 12.",
+        "locator": "Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, archive PDF page 12.",
         "prior_credit": "Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles."
       },
       "reading": {

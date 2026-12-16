@@ -24,11 +24,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Paul Erdős
 
-Location: Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, printed page 35, archive PDF page 12.
+Location: Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, archive PDF page 12.
 
 Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles.
 
-Previous manuscript commit: `19d14e28dd5f5422e7926298140d75459cdc8279`
+Previous manuscript commit: `b060f070a4bd69ba51b79a314e492ecdcbcf0d65`
 
 ## 中文题名
 

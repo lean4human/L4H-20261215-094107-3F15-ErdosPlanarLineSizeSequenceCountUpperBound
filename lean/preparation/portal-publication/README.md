@@ -28,7 +28,7 @@ Location: Section VI, item 2, equation (2) and the following sentence about the 
 
 Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles.
 
-Previous manuscript commit: `b060f070a4bd69ba51b79a314e492ecdcbcf0d65`
+Previous manuscript commit: `2b17a4ca1d81c060faa21401bf6164f730c3d59c`
 
 ## 中文题名
 

@@ -4,7 +4,7 @@ abbrev Erdos733Target.Point := EuclideanSpace ℝ (Fin 2)
 
 abbrev Erdos733Target.Line :=
   {line : AffineSubspace ℝ Erdos733Target.Point //
-    line.Nonempty ∧ Module.finrank ℝ line.direction = 1}
+    (line : Set Erdos733Target.Point).Nonempty ∧ Module.finrank ℝ line.direction = 1}
 
 open scoped Classical in
 noncomputable def Erdos733Target.lineSize

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All points may lie on one line. No general position assumption appears.",
+      "clause": "plane",
+      "conclusion": "The quantified configurations are precisely finite planar point sets.",
+      "definitions": "Real Euclidean space indexed by Fin 2 has two real coordinates.",
+      "dependencies": "EuclideanSpace over Fin 2 supplies the real affine plane.",
+      "hypotheses": "The ambient geometry is planar and affine.",
+      "nonvacuity": "The origin and the two standard unit vectors form an admissible configuration.",
+      "quantifiers": "Every configuration lies in the same real plane.",
+      "scope_and_credit": "Erdős moves from arbitrary designs to the plane before equation (2). Alon, Section 3, p. 5, explicitly uses the real plane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeating one coordinate pair cannot increase the number of points.",
+      "clause": "points",
+      "conclusion": "A list belongs to the set of profiles for that size only if such a witness exists.",
+      "definitions": "Finset removes duplicates and card counts the distinct elements.",
+      "dependencies": "Finite set cardinality is independent of any ordering of the input.",
+      "hypotheses": "The equation points.card = n fixes the size of the witness.",
+      "nonvacuity": "The first n nonnegative integer positions on the horizontal axis give n distinct points.",
+      "quantifiers": "For each candidate list there must exist one set of exactly n points realizing it.",
+      "scope_and_credit": "This implements the n points in the plane in Erdős’s definition and the distinct points in both language versions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertical lines are included. A point has direction dimension zero and the whole plane has dimension two.",
+      "clause": "lines",
+      "conclusion": "A finite set of these subspaces counts the same geometric line once.",
+      "definitions": "The subtype consists of nonempty affine subspaces whose direction has real dimension one.",
+      "dependencies": "The same nonemptiness and dimension tests define IsAffineLine in the pinned Lean proof.",
+      "hypotheses": "No slope, intercept or choice of coordinates limits the allowed lines.",
+      "nonvacuity": "Any two different points span one such affine subspace.",
+      "quantifiers": "The membership test ranges over all real affine lines in the fixed plane.",
+      "scope_and_credit": "Both Erdős’s construction by pairs and the later proof use distinct geometric lines.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For three noncollinear points there are three qualifying lines. Selecting only one fails the reverse implication.",
+      "clause": "determined",
+      "conclusion": "Each pair determines one line, so the complete family is finite. Forgetting the reverse implication embeds its profiles in the collection allowing arbitrary selections.",
+      "definitions": "A line is determined exactly when at least two distinct points of the set lie on it.",
+      "dependencies": "The uniqueness of the affine line through a distinct pair bounds the family size by the number of pairs.",
+      "hypotheses": "Forward implication excludes lines with fewer than two points. Reverse implication forces every eligible line into the family.",
+      "nonvacuity": "The image of all distinct point pairs under the joining operation supplies the required family.",
+      "quantifiers": "For the realizing point set there is a finite line set satisfying a biconditional for every line.",
+      "scope_and_credit": "Alon confirms the all-lines convention. Formal Conjectures at 9bc65dac, lines 71–84, distinguishes LineCompatible from allLinesSequences. The frozen target uses the latter convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three collinear points determine three pairs but contribute one line with size three.",
+      "clause": "incidences",
+      "conclusion": "Each entry is the number of points on the line, between two and n inclusive.",
+      "definitions": "Filtering the point set by membership and taking its cardinality computes the intersection size.",
+      "dependencies": "The predicate uses affine subspace membership, with classical decidability for filtering.",
+      "hypotheses": "The eligibility threshold applies to this count.",
+      "nonvacuity": "A line through two points of a noncollinear triple contributes two.",
+      "quantifiers": "For each chosen line, all members of the same n-point set are tested for incidence.",
+      "scope_and_credit": "This is the number of points on each line in equation (2) and the lineCount used in the fixed proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three sides of a noncollinear triple give [2,2,2], with all three copies present.",
+      "clause": "multiplicities",
+      "conclusion": "Reversing the list bijects the target order with Erdős’s nonincreasing order, preserving the number of profiles.",
+      "definitions": "Mapping the underlying multiset of lines keeps repeated values. Sorting in nondecreasing order preserves the multiset.",
+      "dependencies": "Multiset.map retains multiplicity, and reversing twice recovers the original list.",
+      "hypotheses": "Equality of two line sizes places no restriction on the corresponding distinct lines.",
+      "nonvacuity": "Four points with exactly three collinear give [2,2,2,3], illustrating both ordering and repetition.",
+      "quantifiers": "Every member of the complete line family contributes one entry.",
+      "scope_and_credit": "Erdős writes X₁ ≥ ⋯ ≥ Xₘ. The later paper, the fixed Lean proof and this target use the reverse ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All triples on a single line give the same list [3] regardless of their spacing.",
+      "clause": "profiles",
+      "conclusion": "The set cardinality counts the different lists f(n). Existence of many configurations with the same list does not increase the count.",
+      "definitions": "The outer set consists of lists. Its elements do not retain the realizing points or lines.",
+      "dependencies": "List lengths are bounded by the number of pairs, and entries by n. There are finitely many lists satisfying these bounds.",
+      "hypotheses": "Each list is produced by exactly the complete determined family of some n-point configuration.",
+      "nonvacuity": "At n = 3 the collinear and noncollinear configurations give two distinct profiles.",
+      "quantifiers": "Membership requires one realization and allows any others producing the same list.",
+      "scope_and_credit": "The number of possible choices in equation (2) concerns planar profiles. General pairwise balanced designs in equation (1) have a different counting function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound need not be strict at n = 0. Raising N to at least one avoids that endpoint.",
+      "clause": "uniformity",
+      "conclusion": "This is the asymptotic upper estimate with an absolute constant, read separately from the lower estimate.",
+      "definitions": "The condition N ≤ n expresses eventual validity. Any integer threshold may be increased to a positive natural one.",
+      "dependencies": "Restricting an all-n bound to positive indices is valid. Any finite set of exceptional positive indices can also be absorbed by increasing the constant.",
+      "hypotheses": "The same C applies to all n above the threshold. No dependence on an individual point set is allowed.",
+      "nonvacuity": "For every N there are arbitrarily large n with realizing configurations.",
+      "quantifiers": "There exists one positive real C and one natural threshold N before the universal quantifier over n.",
+      "scope_and_credit": "Erdős’s sentence following equation (2) singles out the upper estimate. The next question about existence and value of the limit asks for more.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Explicit finiteness prevents an infinite set from passing via a zero ncard. The strict comparison between exponentials uses n ≥ 1.",
+      "clause": "estimate",
+      "conclusion": "Inclusion gives finiteness of Aₙ and |Aₙ| ≤ |Bₙ|. For n ≥ 1 we have √n > 0, so exp(K√n) < exp((K+1)√n). Thus C = K+1 and N = 1 give the strict bound requested.",
+      "definitions": "Let Aₙ be the complete-family profiles and Bₙ the compatible sequences in the cited proof. The same points and lines witness Aₙ ⊆ Bₙ because the biconditional implies the one-way eligibility test.",
+      "dependencies": "Theorem 4 of the 1983 paper gives a strict base-two estimate. Writing 2^(c₄√n) as exp((c₄ log 2)√n) also gives an absolute exponential bound. Only the forward inclusion of the two domains is used.",
+      "hypotheses": "The proof at plby/lean-proofs 8822f7dd, Erdos733.erdos_733 lines 41–70, gives a fixed K > 0 with Bₙ finite and |Bₙ| ≤ exp(K√n) for every natural n. Its Defs file uses distinct lines, the same real plane and the same multiplicities.",
+      "nonvacuity": "For n ≥ 2, collinear points give the one-entry list [n]. The count includes that list exactly once even when many configurations realize it.",
+      "quantifiers": "The finiteness assertion and strict inequality hold together for each n at or beyond the common threshold.",
+      "scope_and_credit": "Szemerédi and Trotter supplied the written proof. The pinned plby file gives the later Lean proof of the larger-family estimate. Formal Conjectures gives the statements. None of these citations is used to assert the separate limit conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "168cf6150b9d40efbe1041ab6f40ee72d47e530dd49507c6cfb36eee72dcfd4a",
+  "repository": "lean4human/L4H-20261215-094107-3F15-ErdosPlanarLineSizeSequenceCountUpperBound",
+  "reviewer_operation": "site-review-5Tmt5vrbtDXzp8kJUBWrlBvG562Kb-6WE2JRSg5iffY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact locator is Section VI, item 2, equation (2) and its next sentence on page 12 of the Erdős archive copy. Erdős proposes the planar upper estimate separately from the lower estimate and the later limit problem. The bilingual text preserves that scope. Reference 1 records the original conjecture. Reference 2 supplies the written proof in Theorem 4, p. 382, proved on pp. 390–391 of Szemerédi and Trotter. Reference 3, Alon, Section 3, p. 5, confirms the all-lines convention and credits that proof. Reference 4 distinguishes the two domains in Formal Conjectures and leaves its bound as a statement with sorry. Reference 5 supplies the proof body for the larger domain in plby/lean-proofs. Reference 6, Bloom’s problem 733, indexes the selection version and mentions the separate limit question. The implications for the frozen target are recorded below.",
+  "source_digest": "08d2bea9f34fea739b73a1a94631665bec3a5e47ad3fe29751c7ccb4888ff7ce",
+  "target_id": "proposition"
+}

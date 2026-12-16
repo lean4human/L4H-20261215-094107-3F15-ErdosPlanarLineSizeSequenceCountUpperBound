@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "distinct points in $\\mathbb{R}^2$",
+      "id": "plane",
+      "lean_fragment": "abbrev Erdos733Target.Point := EuclideanSpace ℝ (Fin 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set of $n$ distinct points",
+      "id": "points",
+      "lean_fragment": "∃ points : Finset Erdos733Target.Point, points.card = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all distinct affine lines",
+      "id": "lines",
+      "lean_fragment": "{line : AffineSubspace ℝ Erdos733Target.Point //\n    (line : Set Erdos733Target.Point).Nonempty ∧ Module.finrank ℝ line.direction = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "take all distinct affine lines that contain at least two of these points",
+      "id": "determined",
+      "lean_fragment": "∃ lines : Finset Erdos733Target.Line,\n        (∀ line : Erdos733Target.Line,\n          line ∈ lines ↔ 2 ≤ Erdos733Target.lineSize points line)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Record the number of points on each line",
+      "id": "incidences",
+      "lean_fragment": "(points.filter fun point => point ∈ line.1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sort the resulting list by size, retaining repeated sizes",
+      "id": "multiplicities",
+      "lean_fragment": "sizes = (lines.val.map (Erdos733Target.lineSize points)).sort (· ≤ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f(n)$ be the number of different lists realized as the point set varies.",
+      "id": "profiles",
+      "lean_fragment": "def Erdos733Target.profiles (n : ℕ) : Set (List ℕ) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an absolute real constant $C>0$ such that for all sufficiently large integers $n$",
+      "id": "uniformity",
+      "lean_fragment": "∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of realizable line-size sequences satisfies $f(n)<\\exp(C\\sqrt n)$",
+      "id": "estimate",
+      "lean_fragment": "(Erdos733Target.profiles n).Finite ∧\n        ((Erdos733Target.profiles n).ncard : ℝ) < Real.exp (C * Real.sqrt (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a9a75377dadc40586355a933606c7be305ada2a",
+  "reading": {
+    "en": {
+      "contribution": "The statement counts each sorted list once, keeping equal sizes from distinct lines. Requiring every determined line gives the original planar question. The bound for selections implies this strict upper estimate after increasing the constant.",
+      "credit": "Paul Erdős proposed the bound for all determined lines. Endre Szemerédi and William T. Trotter Jr. proved an upper bound that also allows selections of these lines. The cited Lean proof treats that larger family.",
+      "motivation": "How many different lists of line sizes can a fixed number of points in the plane produce? Erdős observed that the lower bound is easy. The upper bound shows that the logarithm of the count grows on the scale of the square root of the number of points.",
+      "statement": "Does there exist an absolute real constant $C>0$ such that for all sufficiently large integers $n$, the number of realizable line-size sequences satisfies $f(n)<\\exp(C\\sqrt n)$?",
+      "title": "Erdős’s upper bound question for the number of planar line-size sequences"
+    },
+    "zh": {
+      "contribution": "题面要求每条确定直线都出现一次，保留不同直线带来的相同点数，并将排序后相同的列表只计一次。对允许选取子族的计数上界增大常数，就能得到原问的严格上界。",
+      "credit": "保罗·埃尔德什提出了计入全部确定直线的问题。Endre Szemerédi 与 William T. Trotter Jr. 证明的上界还允许从这些直线中选取子族。所引 Lean 证明也覆盖这个更大的集合。",
+      "motivation": "平面上给定数量的点，能产生多少种直线点数列表？埃尔德什指出下界容易得到。结合上界可知，列表数量的对数与点数的平方根同阶。",
+      "statement": "是否存在绝对实常数 $C>0$，使得对所有充分大的整数 $n$，可实现的直线点数序列数量满足 $f(n)<\\exp(C\\sqrt n)$？",
+      "title": "埃尔德什关于平面直线点数序列数量的上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-094107-3F15-ErdosPlanarLineSizeSequenceCountUpperBound",
+  "review_scope": {
+    "boundary_cases": "Zero or one point gives the empty list. Two points give one entry of two. For a noncollinear triple the list has three entries of two, while a collinear triple gives just one entry of three. The threshold may be increased to one for a strict estimate.",
+    "correspondence": {
+      "conclusion": "There are C > 0 and N such that for every natural n ≥ N the set of profiles is finite and its cardinality is strictly less than exp(C√n).",
+      "correspondence": "The Euclidean plane and affine line subtype in Target.lean lines 3–7 implement the ambient space in README.md lines 13 and 35. The line is viewed as its set of points for nonemptiness, with direction of real dimension one. The incidence count, exact membership equivalence and sorted multiset in lines 9–20 give the complete profile. Reversing a sorted list bijects the two sort orders. Lines 22–26 state the strict upper estimate posed in both languages at lines 5 and 31.",
+      "definitions": "For each n-point set take exactly the distinct lines containing at least two of its points. Each contributes the size of its intersection with the set. The profile is the sorted list with multiplicity. Equal profiles from different point sets count once.",
+      "hypotheses": "The plane is real, the n points are distinct, and collinearity is unrestricted. One constant and one threshold are chosen independently of n and of the configuration.",
+      "reviewer": "site-review-YBwZCWFhj3b_NA8NHsDNT3NnIh_fyyHJK0lol6PqP8I",
+      "scope": "Only the upper half of equation (2) is asked here. The lower bound, the subsequent limit and its value, and equation (1) about general pairwise balanced designs are separate questions.",
+      "source_statement": "Paul Erdős, On the combinatorial problems which I would most like to see solved, Combinatorica 1 (1981), 25–42. Section VI, item 2, archive PDF page 12 defines f(n) by joining every pair of planar points. Equation (2) states exp(c₃√n) < f(n) < exp(c₄√n). The next sentence says that the lower bound is easy but the upper will probably be difficult."
+    },
+    "dependencies": "The target imports Mathlib. Its line predicate uses Set.Nonempty on the carrier of an affine subspace and Module.finrank on its direction. The cited paper and Lean proof supply evidence for the answer. The passage from a subfamily bound uses set inclusion, finiteness and strict monotonicity of the real exponential.",
+    "domains": "A natural point count indexes finite subsets of the Euclidean plane. Affine lines have real direction dimension one. Profile entries are natural numbers. The cardinality and n are cast to real numbers for the estimate.",
+    "nonvacuity": "For every n ≥ 2, n distinct points on a line realize [n]. Each determined line contains a point pair and each pair determines only one line, so a list has at most n choose two entries, each at most n. This proves finiteness independently of the estimate.",
+    "preparer": "site-publication-5a9a75377dadc40586355a933606c7be305ada2a",
+    "reviewer": "site-review-YBwZCWFhj3b_NA8NHsDNT3NnIh_fyyHJK0lol6PqP8I",
+    "source_sha256": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061",
+    "target_digest": "defb9a9f2d9cecb2dc59e2f8542344517d2fc4cd3c7a8220f603c011b6abfe57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, archive PDF page 12.",
+    "path": "README.md",
+    "prior_credit": "Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles.",
+    "revision": "5a9a75377dadc40586355a933606c7be305ada2a",
+    "sha256": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061"
+  },
+  "source_digest": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061",
+  "sources": {
+    "README.md": {
+      "sha256": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Erdos733Target.Point := EuclideanSpace ℝ (Fin 2)\n\nabbrev Erdos733Target.Line :=\n  {line : AffineSubspace ℝ Erdos733Target.Point //\n    (line : Set Erdos733Target.Point).Nonempty ∧ Module.finrank ℝ line.direction = 1}\n\nopen scoped Classical in\nnoncomputable def Erdos733Target.lineSize\n    (points : Finset Erdos733Target.Point) (line : Erdos733Target.Line) : ℕ :=\n  (points.filter fun point => point ∈ line.1).card\n\ndef Erdos733Target.profiles (n : ℕ) : Set (List ℕ) :=\n  {sizes |\n    ∃ points : Finset Erdos733Target.Point, points.card = n ∧\n      ∃ lines : Finset Erdos733Target.Line,\n        (∀ line : Erdos733Target.Line,\n          line ∈ lines ↔ 2 ≤ Erdos733Target.lineSize points line) ∧\n        sizes = (lines.val.map (Erdos733Target.lineSize points)).sort (· ≤ ·)}\n\ndef wishpool_target_prop : Prop :=\n  ∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      (Erdos733Target.profiles n).Finite ∧\n        ((Erdos733Target.profiles n).ncard : ℝ) < Real.exp (C * Real.sqrt (n : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "defb9a9f2d9cecb2dc59e2f8542344517d2fc4cd3c7a8220f603c011b6abfe57"
+  },
+  "target_id": "proposition"
+}

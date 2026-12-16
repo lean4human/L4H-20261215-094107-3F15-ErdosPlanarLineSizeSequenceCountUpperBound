@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "defb9a9f2d9cecb2dc59e2f8542344517d2fc4cd3c7a8220f603c011b6abfe57",
-      "source": {
-        "revision": "5a9a75377dadc40586355a933606c7be305ada2a",
-        "path": "README.md",
-        "sha256": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, archive PDF page 12.",
-        "prior_credit": "Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute real constant $C>0$ such that for all sufficiently large integers $n$, the number of realizable line-size sequences satisfies $f(n)<\\exp(C\\sqrt n)$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于平面直线点数序列数量的上界问题",
           "value": "该上界与初等下界结合可确定平面点数谱计数的指数增长阶。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero or one point gives the empty list. Two points give one entry of two. For a noncollinear triple the list has three entries of two, while a collinear triple gives just one entry of three. The threshold may be increased to one for a strict estimate.",
+        "correspondence": {
+          "conclusion": "There are C > 0 and N such that for every natural n ≥ N the set of profiles is finite and its cardinality is strictly less than exp(C√n).",
+          "correspondence": "The Euclidean plane and affine line subtype in Target.lean lines 3–7 implement the ambient space in README.md lines 13 and 35. The line is viewed as its set of points for nonemptiness, with direction of real dimension one. The incidence count, exact membership equivalence and sorted multiset in lines 9–20 give the complete profile. Reversing a sorted list bijects the two sort orders. Lines 22–26 state the strict upper estimate posed in both languages at lines 5 and 31.",
+          "definitions": "For each n-point set take exactly the distinct lines containing at least two of its points. Each contributes the size of its intersection with the set. The profile is the sorted list with multiplicity. Equal profiles from different point sets count once.",
+          "hypotheses": "The plane is real, the n points are distinct, and collinearity is unrestricted. One constant and one threshold are chosen independently of n and of the configuration.",
+          "reviewer": "site-review-YBwZCWFhj3b_NA8NHsDNT3NnIh_fyyHJK0lol6PqP8I",
+          "scope": "Only the upper half of equation (2) is asked here. The lower bound, the subsequent limit and its value, and equation (1) about general pairwise balanced designs are separate questions.",
+          "source_statement": "Paul Erdős, On the combinatorial problems which I would most like to see solved, Combinatorica 1 (1981), 25–42. Section VI, item 2, archive PDF page 12 defines f(n) by joining every pair of planar points. Equation (2) states exp(c₃√n) < f(n) < exp(c₄√n). The next sentence says that the lower bound is easy but the upper will probably be difficult."
+        },
+        "dependencies": "The target imports Mathlib. Its line predicate uses Set.Nonempty on the carrier of an affine subspace and Module.finrank on its direction. The cited paper and Lean proof supply evidence for the answer. The passage from a subfamily bound uses set inclusion, finiteness and strict monotonicity of the real exponential.",
+        "domains": "A natural point count indexes finite subsets of the Euclidean plane. Affine lines have real direction dimension one. Profile entries are natural numbers. The cardinality and n are cast to real numbers for the estimate.",
+        "evidence": {
+          "audit_sha256": "f87ab4775f4c304284a876e7999d63b4ba97f8d858ec0569da9781cadc56920a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "0cee673c14b106a7e623d5f4496b505e67d5f7d822cd7eabc7764571b26f0f88"
+        },
+        "nonvacuity": "For every n ≥ 2, n distinct points on a line realize [n]. Each determined line contains a point pair and each pair determines only one line, so a list has at most n choose two entries, each at most n. This proves finiteness independently of the estimate.",
+        "preparer": "site-publication-5a9a75377dadc40586355a933606c7be305ada2a",
+        "reviewer": "site-review-YBwZCWFhj3b_NA8NHsDNT3NnIh_fyyHJK0lol6PqP8I",
+        "source_sha256": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061",
+        "target_digest": "defb9a9f2d9cecb2dc59e2f8542344517d2fc4cd3c7a8220f603c011b6abfe57"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 2, equation (2) and the following sentence about the difficulty of the upper bound, archive PDF page 12.",
+        "path": "README.md",
+        "prior_credit": "Erdős posed the bound for all determined lines. Szemerédi and Trotter proved an upper bound for a larger family of profiles.",
+        "revision": "5a9a75377dadc40586355a933606c7be305ada2a",
+        "sha256": "c4f85cd04b36735abd13a2716ebb3f477aa714d7b34c44c947d1296452384061"
+      },
+      "state": "ready",
+      "target_digest": "defb9a9f2d9cecb2dc59e2f8542344517d2fc4cd3c7a8220f603c011b6abfe57"
     }
   }
 }

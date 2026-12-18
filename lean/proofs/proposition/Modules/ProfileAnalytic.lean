@@ -18,9 +18,8 @@ import Mathlib.Data.Nat.Choose.Bounds
 Erdős Problem 733: analytic estimates for the dyadic code
 
 This file records the analytic part of the stars-and-bars estimate.  We use
-integer division rather than a ceiling of a positive real expression.  This
-is important: a ceiling would contribute one dummy line in every remote
-dyadic bucket, while the integer cap below is eventually zero.
+integer division because rounding up would add one dummy line in every
+remote dyadic bucket, while the integer cap below is eventually zero.
 -/
 
 namespace Erdos733
